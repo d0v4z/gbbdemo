@@ -26,6 +26,7 @@ function renderMenu(){
   list.innerHTML=big?'<div class="grid hm-grid">'+items.slice(0,6).map(hmCard).join('')+'</div>':'<div class="row-list">'+items.map(hmRow).join('')+'</div>';
   list.classList.remove('sw');void list.offsetWidth;list.classList.add('sw');
 }
+var WA='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>',PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 function renderBranches(){
   var el=A.$('#brlist');if(!el)return;var s=A.status();
   el.innerHTML=window.GBB.BR.map(function(b){var on=b.id===A.S.branch;
@@ -34,9 +35,10 @@ function renderBranches(){
     '<span>'+A.I.phone+' '+b.ph+'</span>'+
     '<span>'+A.I.bike+' '+(b.deliv?A.tr('delivOk'):A.tr('delivNo'))+'</span>'+
     '<span>'+A.I.clock+' '+A.tr('mHours')+'</span></div>'+
-    '<div class="acts"><button class="pill'+(on?' sel':'')+'" data-pick="'+b.id+'">'+(on?A.tr('chosen'):A.tr('choose'))+'</button>'+
-    '<a class="pill" href="tel:+961'+b.ph.replace(/ /g,'')+'">'+A.tr('call')+'</a>'+
-    '<a class="pill" href="'+A.mapsLink(b)+'" target="_blank" rel="noopener">'+A.tr('directions')+'</a></div></div>';}).join('');
+    '<div class="acts big"><a class="bact wa" href="'+A.waLink(b,A.tr('waHi'))+'" target="_blank" rel="noopener">'+WA+' WhatsApp</a>'+
+    '<a class="bact" href="'+A.mapsLink(b)+'" target="_blank" rel="noopener">'+PIN+' '+A.tr('directions')+'</a></div>'+
+    '<div class="acts"><a class="pill" href="tel:+961'+b.ph.replace(/ /g,'')+'">'+A.I.phone+' '+A.tr('call')+'</a>'+
+    '<button class="pill'+(on?' sel':'')+'" data-pick="'+b.id+'">'+(on?A.tr('chosen'):A.tr('choose'))+'</button></div></div>';}).join('');
 }
 
 /* sticky stage */

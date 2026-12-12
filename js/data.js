@@ -49,7 +49,7 @@ T:{
  delivOk:['Delivery around the Metn','توصيل عالمتن'],delivNo:['Pick-up and eat in','استلام وأكل بالمطعم'],
  finalK:['Hungry?','جوعان؟'],finalT:['Your burger is <em>one tap</em> away.','البرغر تبعك <em>بكبسة</em> وحدة.'],finalSub:['Build your order, pick your branch, send it on WhatsApp. The branch confirms the time.','ركّب طلبك، اختار فرعك، وابعتو عالواتساب. الفرع بيأكدلك الوقت.'],
  footAbout:["Gilbert's Burger Bites. Smash, wagyu and chicken perdu, in Antelias and Kaslik.",'Gilbert’s Burger Bites. سماش، واغيو وتشيكن بيردو، بأنطلياس والكسليك.'],
- footPages:['Pages','الصفحات'],footBranches:['Branches','الفروع'],
+ footPages:['Pages','الصفحات'],footBranches:['Branches','الفروع'],footHours:['Open','مفتوحين'],
  footDemo:["Demo concept made by Yalla Website (@yallawebsite) to show GBB what its own website could look like. Photos are from GBB's Instagram.",'نموذج تجريبي عملتو Yalla Website (@yallawebsite) ليشوف GBB كيف ممكن يكون موقعو. الصور من إنستغرام GBB.'],
  openNow:['Open now','فاتحين هلّق'],closesAt:['until 12 AM','لـ ١٢ بالليل'],closedNow:['Closed now','مسكّرين هلّق'],opensAt:['opens 12 PM','منفتح ١٢ الضهر'],closedMon:['closed Mondays','مسكّرين الاثنين'],
  menuK:['Smash · Wagyu · Perdu','سماش · واغيو · بيردو'],menuLead:['Add what you like, then pick your branch and send the order on WhatsApp.','زيد يلي بدك ياه، اختار فرعك وابعت الطلب عالواتساب.'],

@@ -561,3 +561,25 @@ html[dir=rtl] .ih1{font-weight:900;line-height:1.15}
 }
 @media (max-width:900px) and (max-height:720px){.intro{--qy:-20svh;--qs:1}}
 @media (min-width:521px){.iseq canvas{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}}
+
+/* branches: WhatsApp + directions as the main actions */
+.br .acts.big{margin-bottom:10px}
+.bact{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:99px;font-weight:800;font-size:15px;background:var(--fg);color:#0a0a0a;transition:transform .2s var(--ease2),filter .2s}
+.bact.wa{background:#25d366;color:#06240f}
+.bact:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.br .pill svg{width:15px;height:15px}
+/* outline lettering: more contrast */
+.iword{-webkit-text-stroke:1.6px rgba(255,194,14,.5)}
+.bgword{-webkit-text-stroke-color:rgba(255,194,14,.4)!important}
+/* footer with more character */
+footer{grid-template-columns:1.4fr 1fr 1fr 1fr;padding-bottom:40px;position:relative;overflow:hidden}
+.fhours .eyebrow{display:flex;margin-bottom:10px;font-size:12px}
+.fhours p{margin:0 0 16px;color:var(--fg2)}
+.fhours .btn{display:inline-flex}
+.fword{grid-column:1/-1;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(46px,10.6vw,170px);line-height:.9;letter-spacing:-.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,194,14,.55);text-align:center;margin-top:20px;background:linear-gradient(90deg,var(--y),var(--y)) 0 0/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size 1.6s var(--ease)}
+.fword.in,footer:hover .fword{background-size:100% 100%}
+footer .demo{padding-bottom:90px}
+@media (max-width:900px){footer{grid-template-columns:1fr 1fr}.fhours{grid-column:1/-1}}
+/* one consistent look across the Instagram photos */
+.card .ph img,.ri img,.frame img{filter:saturate(1.08) contrast(1.06) brightness(1.02)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.35));pointer-events:none}
