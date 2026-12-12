@@ -100,7 +100,7 @@ var lastAdded=null;
 function renderDrawer(){
   var d=$('#drawer');if(!d)return;
   var c=S.cart,ids=Object.keys(c),n=count();
-  $('#dwCount').textContent=n+' '+tr('items');
+  $('#dwCount').textContent=n+' '+tr(n===1?'item1':'items');
   var hi='';
   if(lastAdded&&c[lastAdded]){var m=item(lastAdded);hi='<div class="dw-added">'+I.check+'<span>'+tr('justAdded')+' <b>'+nm(m)+'</b></span></div>';}
   $('#dwHi').innerHTML=hi;

@@ -401,10 +401,10 @@ html[dir=rtl] .tableno label{letter-spacing:0}
 .cartbtn .badge.on{transform:scale(1)}
 /* cart drawer */
 .dw-back{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:91;width:min(420px,100%);background:#141413;border-inline-start:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .5s var(--ease);padding:22px 22px calc(20px + env(safe-area-inset-bottom))}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:91;width:min(420px,100%);background:#141413;border-inline-start:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;padding:22px 22px calc(20px + env(safe-area-inset-bottom))}
 html[dir=rtl] .drawer{transform:translateX(-105%)}
 .cartopen .dw-back{opacity:1;pointer-events:auto}
-.cartopen .drawer,html[dir=rtl].cartopen .drawer{transform:none}
+.cartopen .drawer,html[dir=rtl].cartopen .drawer{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
 .dw-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .dw-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:34px;line-height:1;text-transform:uppercase}
 .dw-head small{color:var(--fg3);font-size:13px}

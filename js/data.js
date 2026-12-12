@@ -55,7 +55,7 @@ T:{
  menuK:['Smash · Wagyu · Perdu','سماش · واغيو · بيردو'],menuLead:['Add what you like, then pick your branch and send the order on WhatsApp.','زيد يلي بدك ياه، اختار فرعك وابعت الطلب عالواتساب.'],
  priceNote:["Demo prices. Prices with * come from GBB's posts. The rest are placeholders until GBB sends its menu.",'أسعار تجريبية. الأسعار يلي عليها * مأخوذة من منشورات GBB، والباقي مؤقّت لحتى توصلنا المنيو.'],
  best:['Best seller','الأكتر طلباً'],newT:['New','جديد'],
- viewOrder:['View order','شوف الطلب'],yourCart:['Your cart','سلّتك'],justAdded:['Added to your cart:','انزاد عالسلّة:'],cartEmpty:['Your cart is empty. Add a burger from the menu.','سلّتك فاضية. زيد برغر من المنيو.'],checkout:['Checkout','كمّل الطلب'],keepBrowsing:['Keep browsing','كمّل تفرّج'],items:['items','أصناف'],
+ viewOrder:['View order','شوف الطلب'],yourCart:['Your cart','سلّتك'],justAdded:['Added to your cart:','انزاد عالسلّة:'],cartEmpty:['Your cart is empty. Add a burger from the menu.','سلّتك فاضية. زيد برغر من المنيو.'],checkout:['Checkout','كمّل الطلب'],keepBrowsing:['Keep browsing','كمّل تفرّج'],items:['items','أصناف'],item1:['item','صنف'],
  orderK:['Checkout','الطلب'],orderT:['Your <em>order</em>','<em>طلبك</em>'],orderLead:['Three quick steps. The branch gets it on WhatsApp and confirms your time.','تلات خطوات سريعة. الفرع بيستلمو عالواتساب وبيأكدلك الوقت.'],
  st1:['Choose your branch','اختار الفرع'],st2:['How do you want it?','كيف بدك ياه؟'],st3:['Your details','معلوماتك'],
  delivery:['Delivery','توصيل'],pickup:['Pick-up','استلام'],delivSub:['Cash on delivery','كاش عند الاستلام'],pickSub:['Ready at the branch','جاهز بالفرع'],delivOnly:['Delivery is from Antelias only','التوصيل بس من أنطلياس'],
