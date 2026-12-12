@@ -22,6 +22,7 @@
     if(Math.abs(p-lastP)<.0005)return;lastP=p;
     var lin=Math.min(1,Math.max(0,(p-.02)/.78)),fin=ss(.74,.95,p);
     want=Math.round(lin*(N-1));draw();
+    var big=innerWidth<=900?1.32:1.14,f=want/(N-1),cz=big-(big-1)*ss(.34,.62,f);sec.style.setProperty('--cz',cz.toFixed(4));
     sec.style.setProperty('--p',p.toFixed(4));
     sec.style.setProperty('--txt',(ss(.14,.26,p)-ss(.44,.54,p)).toFixed(4));
     sec.style.setProperty('--fin',fin.toFixed(4));

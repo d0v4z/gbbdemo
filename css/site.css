@@ -539,7 +539,7 @@ html[dir=rtl] .ih1{font-weight:900;line-height:1.15}
 /* intro v2: real frame sequence (slice → pull back → the other two arrive) */
 .iburger,.iside{display:none!important}
 .iseq{position:absolute;left:50%;top:50%;z-index:3;width:min(74vh,660px);aspect-ratio:1;
-  transform:translate(-50%,-50%) translateY(calc(var(--fin) * var(--qy))) scale(calc(1 + var(--fin) * (var(--qs) - 1)));
+  transform:translate(-50%,-50%) translateY(calc(var(--fin) * var(--qy))) scale(calc(var(--cz,1) * (1 + var(--fin) * (var(--qs) - 1))));
   opacity:0;scale:.9;transition:opacity .9s var(--ease) .1s,scale 1.1s cubic-bezier(.2,1.3,.3,1) .1s}
 .intro.ready .iseq{opacity:1;scale:1}
 .iseq canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
