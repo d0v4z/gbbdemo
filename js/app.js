@@ -46,6 +46,8 @@ function track(ev,data){try{(window.dataLayer=window.dataLayer||[]).push(Object.
 var I={
  arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -75,9 +77,11 @@ function sum(c){c=c||S.cart;var t=0;for(var k in c){var m=item(k);if(m)t+=m.p*c[
 function add(id,which){
   var c=which==='t'?S.tcart:S.cart;
   c[id]=(c[id]||0)+1;save();
-  var m=item(id);toast((S.L==='ar'?'انزاد: ':'Added: ')+nm(m));
+  var m=item(id);
   track('add_to_cart',{item:id,branch:S.branch});
   renderCartbar();
+  if(which!=='t'&&$('#drawer')&&D.body.getAttribute('data-page')!=='order')openDrawer(id);
+  else toast((S.L==='ar'?'انزاد: ':'Added: ')+nm(m));
   if(window.PAGE&&PAGE.onCart)PAGE.onCart();
 }
 function setQty(id,q,which){
@@ -91,9 +95,35 @@ function toast(msg){
   var t=$('#toast');if(!t)return;
   t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},1600);
 }
+/* ---------- cart drawer ---------- */
+var lastAdded=null;
+function renderDrawer(){
+  var d=$('#drawer');if(!d)return;
+  var c=S.cart,ids=Object.keys(c),n=count();
+  $('#dwCount').textContent=n+' '+tr('items');
+  var hi='';
+  if(lastAdded&&c[lastAdded]){var m=item(lastAdded);hi='<div class="dw-added">'+I.check+'<span>'+tr('justAdded')+' <b>'+nm(m)+'</b></span></div>';}
+  $('#dwHi').innerHTML=hi;
+  $('#dwLines').innerHTML=ids.length?ids.map(function(id){var m=item(id);if(!m)return '';
+    return '<div class="dw-ln'+(id===lastAdded?' new':'')+'">'+(m.img?'<div class="th"><img src="img/'+m.img+'.webp" alt=""></div>':'<div class="th ph">'+I.bag+'</div>')+
+    '<div class="nm"><b>'+nm(m)+'</b><span>'+money(m.p*c[id])+'</span></div>'+
+    '<div class="qty"><button type="button" data-dq="'+id+'" data-d="-1" aria-label="-">−</button><span>'+c[id]+'</span><button type="button" data-dq="'+id+'" data-d="1" aria-label="+">+</button></div></div>';}).join('')
+    :'<p class="dw-empty">'+tr('cartEmpty')+'</p>';
+  $('#dwTotal').textContent=money(sum());
+  $('#dwFoot').style.display=ids.length?'':'none';
+}
+function openDrawer(id){
+  lastAdded=id||null;renderDrawer();
+  root.classList.add('cartopen');D.body.style.overflow='hidden';
+  var x=$('#dwClose');if(x)setTimeout(function(){try{x.focus({preventScroll:true});}catch(e){}},50);
+}
+function closeDrawer(){root.classList.remove('cartopen');if(!root.classList.contains('menuopen'))D.body.style.overflow='';}
 function renderCartbar(){
-  var b=$('#cartbar');if(!b)return;
   var n=count();
+  $$('.cartbtn .badge').forEach(function(e){e.textContent=n;e.classList.toggle('on',n>0);});
+  $$('.cartbtn').forEach(function(e){e.setAttribute('aria-label',tr('yourCart')+' ('+n+')');});
+  if(root.classList.contains('cartopen'))renderDrawer();
+  var b=$('#cartbar');if(!b)return;
   b.classList.toggle('show',n>0);
   b.innerHTML='<span><span class="cnt">'+n+'</span></span><span>'+money(sum())+'</span><span class="go">'+tr('viewOrder')+' '+I.arrow+'</span>';
 }
@@ -168,11 +198,21 @@ function nav(){
       setTimeout(function(){b.classList.remove('ok');b.innerHTML=old;},1100);
     }
   });
-  var cb=$('#cartbar');if(cb)cb.addEventListener('click',function(){D.body.classList.add('leaving');setTimeout(function(){window.location.href='order.html';},200);});
+  var cb=$('#cartbar');if(cb)cb.addEventListener('click',function(){openDrawer(null);});
+  $$('.cartbtn').forEach(function(b){b.addEventListener('click',function(){
+    root.classList.remove('menuopen');
+    if(D.body.getAttribute('data-page')==='order'){D.body.style.overflow='';var t=$('.summary');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    openDrawer(null);});});
+  $$('[data-dclose]').forEach(function(b){b.addEventListener('click',closeDrawer);});
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('cartopen'))closeDrawer();});
+  D.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-dq]');if(!t)return;
+    var id=t.getAttribute('data-dq');setQty(id,(S.cart[id]||0)+parseInt(t.getAttribute('data-d'),10));
+  });
 }
 
 /* ---------- public ---------- */
-window.APP={S:S,tr:tr,money:money,item:item,br:br,nm:nm,desc:desc,I:I,add:add,setQty:setQty,count:count,sum:sum,save:save,status:status,waLink:waLink,mapsLink:mapsLink,toast:toast,track:track,observe:observe,$:$,$$:$$};
+window.APP={S:S,tr:tr,money:money,item:item,br:br,nm:nm,desc:desc,I:I,add:add,setQty:setQty,count:count,sum:sum,save:save,status:status,waLink:waLink,mapsLink:mapsLink,toast:toast,openDrawer:openDrawer,closeDrawer:closeDrawer,track:track,observe:observe,$:$,$$:$$};
 
 function start(){
   nav();applyText();

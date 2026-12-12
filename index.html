@@ -20,7 +20,7 @@
 <div class="ribbon" data-t="ribbon"></div>
 <header class="nav"><a class="mark" href="index.html" aria-label="GBB home">GB<span class="bb">B</span><small data-t="tag"></small></a>
 <nav class="links" aria-label="Main"><a href="index.html" data-nav="home" data-t="nHome"></a><a href="menu.html" data-nav="menu" data-t="nMenu"></a><a href="index.html#branches" data-nav="branches" data-t="nBranches"></a><a href="inhousemenu.html" data-nav="inhouse" data-t="nTable"></a><a href="order.html" data-nav="order" data-t="nOrder"></a></nav>
-<div class="right"><button class="lang" type="button"></button><a class="btn y sm" href="menu.html"><span data-t="orderNow"></span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<div class="right"><button class="lang" type="button"></button><button class="cartbtn" type="button" aria-label="Your cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge">0</span></button><a class="btn y sm" href="menu.html"><span data-t="orderNow"></span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </header>
 <div class="mm" role="dialog" aria-label="Menu"><a href="index.html" data-nav="home" data-t="nHome"></a><a href="menu.html" data-nav="menu" data-t="nMenu"></a><a href="index.html#branches" data-nav="branches" data-t="nBranches"></a><a href="inhousemenu.html" data-nav="inhouse" data-t="nTable"></a><a href="order.html" data-nav="order" data-t="nOrder"></a><div class="meta" data-status></div></div>
@@ -109,7 +109,18 @@
 <div id="footBr"></div>
 <div class="demo" data-t="footDemo"></div>
 </footer>
-<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp GBB"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a><button class="cartbar" id="cartbar" type="button" aria-label="View order"></button><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp GBB"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a><button class="cartbar" id="cartbar" type="button" aria-label="View order"></button><div class="dw-back" data-dclose></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dwTitle">
+  <div class="dw-head"><div><h2 id="dwTitle" data-t="yourCart"></h2><small id="dwCount"></small></div><button class="dw-x" id="dwClose" type="button" data-dclose aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="dwHi"></div>
+  <div class="dw-lines" id="dwLines"></div>
+  <div class="dw-foot" id="dwFoot">
+    <div class="dw-tot"><span data-t="total"></span><b id="dwTotal"></b></div>
+    <a class="btn y" href="order.html"><span data-t="checkout"></span></a>
+    <button class="btn ghost" type="button" data-dclose><span data-t="keepBrowsing"></span></button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/home.js"></script>
