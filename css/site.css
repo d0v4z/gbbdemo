@@ -583,3 +583,9 @@ footer .demo{padding-bottom:90px}
 /* one consistent look across the Instagram photos */
 .card .ph img,.ri img,.frame img{filter:saturate(1.08) contrast(1.06) brightness(1.02)}
 .card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.35));pointer-events:none}
+
+/* intro: chop only, then the open burger shrinks above the buttons */
+.intro{--qy:-20vh;--qs:.62}
+.iseq canvas{-webkit-mask-image:none!important;mask-image:none!important}
+@media (max-width:900px){.intro{--qy:-20svh;--qs:.62}}
+@media (max-width:900px) and (max-height:720px){.intro{--qy:-22svh;--qs:.5}}
