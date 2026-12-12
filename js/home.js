@@ -4,15 +4,27 @@ var LEG=['wagyu','ultimate','perdu','jam'];
 function addBtn(id){return '<button class="add" data-add="'+id+'">'+A.I.plus+' <span>'+A.tr('add')+'</span></button>';}
 function price(m){return '<span class="price">'+A.money(m.p)+(m.real?'<small>*</small>':'')+'</span>';}
 
-function renderLegends(){
-  var copy=A.$('#legCopy'),pics=A.$('#legPics'),pr=A.$('#legProg');if(!copy)return;
-  copy.innerHTML=LEG.map(function(id,i){var m=A.item(id);
-    return '<div class="item" data-i="'+i+'"><div class="fpic"><img src="img/'+m.img+'.webp" alt="'+A.nm(m)+'" loading="lazy"></div>'+
-    '<div class="idx"><b>0'+(i+1)+'</b> / 0'+LEG.length+'</div><h3>'+A.nm(m)+'</h3><p>'+A.desc(m)+'</p>'+
-    '<div class="buy">'+price(m)+addBtn(id)+'</div></div>';}).join('');
-  if(!pics.children.length)pics.innerHTML=LEG.map(function(id,i){var m=A.item(id);return '<img src="img/'+m.img+'.webp" alt="" data-i="'+i+'" '+(i?'loading="lazy"':'')+'>';}).join('');
-  pr.innerHTML=LEG.map(function(){return '<i><b></b></i>';}).join('');
-  cur=-1;onScroll();
+var hmCat='beef';
+function hmCard(m){
+  var G=window.GBB,ph=m.img?'<div class="ph"><img src="img/'+m.img+'.webp" alt="'+A.nm(m)+'" loading="lazy">'+(m.best?'<span class="badge">'+A.tr('best')+'</span>':m.tag==='new'?'<span class="badge">'+A.tr('newT')+'</span>':'')+'</div>'
+    :'<div class="ph type">'+(m.tag==='new'?'<span class="badge">'+A.tr('newT')+'</span>':'')+'<span>'+A.nm(m)+'</span></div>';
+  return '<article class="card in">'+ph+'<div class="bd"><h3>'+A.nm(m)+'</h3><p>'+A.desc(m)+'</p><div class="ft">'+price(m)+
+    '<button class="add" data-add="'+m.id+'">'+A.I.plus+' <span>'+A.tr('addS')+'</span></button></div></div></article>';
+}
+function hmRow(m){
+  return '<div class="ri in"><div class="nm">'+A.nm(m)+(A.desc(m)?'<small>'+A.desc(m)+'</small>':'')+'</div>'+price(m)+
+    '<button class="add mini" data-add="'+m.id+'" aria-label="'+A.tr('addS')+' '+A.nm(m)+'">'+A.I.plus+'</button></div>';
+}
+function renderMenu(){
+  var G=window.GBB,tabs=A.$('#hmTabs'),list=A.$('#hmList');if(!tabs)return;
+  var keys=Object.keys(G.CATS),L=A.S.L==='ar'?1:0;
+  tabs.innerHTML=keys.map(function(k){var n=G.M.filter(function(m){return m.c===k;}).length;
+    return '<button class="pill'+(k===hmCat?' sel':'')+'" role="tab" aria-selected="'+(k===hmCat)+'" data-hm="'+k+'">'+G.CATS[k][L]+' <small>'+n+'</small></button>';}).join('');
+  var items=G.M.filter(function(m){return m.c===hmCat;});
+  items.sort(function(a,b){return (b.best?2:0)+(b.img?1:0)-((a.best?2:0)+(a.img?1:0));});
+  var big=(hmCat==='beef'||hmCat==='chicken');
+  list.innerHTML=big?'<div class="grid hm-grid">'+items.slice(0,6).map(hmCard).join('')+'</div>':'<div class="row-list">'+items.map(hmRow).join('')+'</div>';
+  list.classList.remove('sw');void list.offsetWidth;list.classList.add('sw');
 }
 function renderBranches(){
   var el=A.$('#brlist');if(!el)return;var s=A.status();
@@ -53,7 +65,7 @@ function parallax(){
     var c=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;img.style.transform='scale(1.1) translateY('+(c*-6).toFixed(2)+'%)';});
 }
 
-window.PAGE={render:function(){renderLegends();renderBranches();},onCart:function(){}};
+window.PAGE={render:function(){renderMenu();renderBranches();},onCart:function(){}};
 
 document.addEventListener('DOMContentLoaded',function(){
   leg=A.$('#legends');setFlat();
@@ -63,6 +75,7 @@ document.addEventListener('DOMContentLoaded',function(){
   window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){onScroll();parallax();tick=false;});},{passive:true});
   window.addEventListener('resize',function(){setFlat();cur=-1;onScroll();});
   onScroll();parallax();
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-hm]');if(t){hmCat=t.getAttribute('data-hm');renderMenu();A.track&&A.track('home_menu_tab',{cat:hmCat});return;}});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pick]');if(!b)return;
     A.S.branch=b.getAttribute('data-pick');A.save();renderBranches();A.observe();
     A.$$('#brlist .br').forEach(function(x){x.classList.add('in');});

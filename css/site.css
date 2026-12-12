@@ -456,3 +456,17 @@ html[dir=rtl] .drawer{transform:translateX(-105%)}
 .qi>.price{font-family:'Anton',sans-serif;font-size:22px;flex:none;white-space:nowrap}
 .qi>.price small{font-size:13px;color:var(--fg3);margin-inline-start:2px}
 @media (max-width:440px){.nav .right{gap:8px}.cartbtn,.burger,.nav .lang{flex:none}}
+
+/* home: menu preview */
+.hmenu .sec-head{align-items:end}
+.hm-tabs{display:flex;gap:8px;margin:0 0 22px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hm-tabs::-webkit-scrollbar{display:none}
+.hm-tabs .pill{flex:none;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.hm-tabs .pill small{opacity:.55;font-size:12px;margin-inline-start:2px}
+.hm-tabs .pill.sel small{opacity:.7}
+#hmList.sw>*{animation:hmIn .55s var(--ease) both}
+@keyframes hmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hm-more{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hm-note{color:var(--fg3);font-size:14px}
+@media (max-width:900px){.hm-grid{grid-template-columns:1fr 1fr;gap:10px}.hm-grid .card .bd{padding:14px;gap:6px}.hm-grid .card .bd p{display:none}.hm-grid .card h3{font-size:17px}.hm-grid .card .ft{flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}.hm-grid .card .add{justify-content:center}.hm-top{display:none}}
+@media (max-width:520px){.hm-more .btn{width:100%;justify-content:center}}
